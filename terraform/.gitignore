@@ -1,0 +1,24 @@
+# Local Terraform state and secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Variable files with real values
+*.tfvars
+!*.tfvars.example
+
+# Plan artifacts
+*.tfplan
+plan.out
+
+# Lambda placeholder artifacts
+**/placeholder.zip

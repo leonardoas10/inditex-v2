@@ -1,0 +1,7 @@
+aws_region              = "eu-west-1"
+project_name            = "newsnow"
+dynamodb_replica_region = "eu-central-1"
+
+tags = {
+  owner = "platform-team"
+}

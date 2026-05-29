@@ -1,0 +1,7 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform/environments/*/.terraform/
+terraform/environments/*/terraform.tfvars
+!terraform/environments/*/terraform.tfvars.example
+terraform/modules/lambda-api/placeholder.zip
