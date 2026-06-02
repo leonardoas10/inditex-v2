@@ -52,3 +52,33 @@ output "lambda_log_group_name" {
   description = "CloudWatch log group for the API Lambda."
   value       = module.monitoring.lambda_log_group_name
 }
+
+output "waf_cloudfront_arn" {
+  description = "CloudFront-scoped WAF Web ACL ARN when enabled."
+  value       = var.enable_waf ? module.waf_cloudfront[0].web_acl_arn : null
+}
+
+output "waf_regional_arn" {
+  description = "Regional WAF Web ACL ARN when enabled."
+  value       = var.enable_waf && var.enable_api_gateway ? module.waf_regional[0].web_acl_arn : null
+}
+
+output "admin_cognito_user_pool_id" {
+  description = "Cognito User Pool ID for admin auth."
+  value       = var.enable_admin_cognito ? module.admin_cognito[0].user_pool_id : null
+}
+
+output "admin_cognito_app_client_id" {
+  description = "Cognito app client ID for the admin SPA."
+  value       = var.enable_admin_cognito ? module.admin_cognito[0].app_client_id : null
+}
+
+output "admin_cognito_hosted_ui_url" {
+  description = "Cognito hosted UI base URL for admin login."
+  value       = var.enable_admin_cognito ? module.admin_cognito[0].hosted_ui_base_url : null
+}
+
+output "admin_cognito_login_url" {
+  description = "Cognito hosted UI login URL for admin."
+  value       = var.enable_admin_cognito ? module.admin_cognito[0].hosted_ui_login_url : null
+}

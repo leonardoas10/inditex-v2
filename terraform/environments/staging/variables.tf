@@ -21,3 +21,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "admin_cognito_callback_urls" {
+  description = "Admin CloudFront callback URLs for Cognito OAuth."
+  type        = list(string)
+  default     = []
+}

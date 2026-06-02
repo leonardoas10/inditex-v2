@@ -49,6 +49,7 @@ resource "aws_cloudfront_distribution" "site" {
   default_root_object = "index.html"
   price_class         = var.cloudfront_price_class
   tags                = var.tags
+  web_acl_id          = var.web_acl_arn
 
   origin {
     domain_name              = aws_s3_bucket.site.bucket_regional_domain_name

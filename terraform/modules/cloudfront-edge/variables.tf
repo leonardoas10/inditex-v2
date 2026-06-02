@@ -14,6 +14,12 @@ variable "price_class" {
   default     = "PriceClass_200"
 }
 
+variable "web_acl_arn" {
+  description = "Optional WAFv2 Web ACL ARN (CLOUDFRONT scope) to attach to the distribution."
+  type        = string
+  default     = null
+}
+
 variable "tags" {
   description = "Resource tags."
   type        = map(string)

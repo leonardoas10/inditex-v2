@@ -32,8 +32,24 @@ provider "aws" {
   }
 }
 
+provider "aws" {
+  alias  = "us_east_1"
+  region = "us-east-1"
+
+  default_tags {
+    tags = {
+      project     = var.project_name
+      environment = "prod"
+    }
+  }
+}
+
 module "newsnow" {
   source = "../../modules/newsnow-stack"
+
+  providers = {
+    aws.us_east_1 = aws.us_east_1
+  }
 
   project_name                    = var.project_name
   environment                     = "prod"
@@ -50,5 +66,8 @@ module "newsnow" {
   static_site_tier                = "standard"
   static_site_enable_cloudfront   = true
   enable_cloudfront_edge          = true
+  enable_waf                      = true
+  enable_admin_cognito        = true
+  admin_cognito_callback_urls = var.admin_cognito_callback_urls
   api_cors_allowed_origins        = var.api_cors_allowed_origins
 }

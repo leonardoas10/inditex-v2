@@ -66,6 +66,12 @@ variable "cache_cluster_size" {
   default     = "0.5"
 }
 
+variable "waf_web_acl_arn" {
+  description = "Optional regional WAFv2 Web ACL ARN to associate with the API stage."
+  type        = string
+  default     = null
+}
+
 variable "tags" {
   description = "Resource tags."
   type        = map(string)

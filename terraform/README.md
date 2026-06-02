@@ -19,6 +19,8 @@ terraform/
 │   ├── api-gateway/         # API Gateway in front of Lambda
 │   ├── static-site/         # React static sites (S3 + CloudFront)
 │   ├── cloudfront-edge/     # Extra CDN layer (optional)
+│   ├── waf/                 # AWS WAF (CloudFront + regional)
+│   ├── cognito/             # Admin User Pool + hosted UI
 │   └── newsnow-stack/       # Composition of all modules
 └── README.md
 ```
@@ -33,6 +35,8 @@ terraform/
 | API gateway | Lambda Function URL | API Gateway HTTP API | API Gateway REST API + cache |
 | Database | DynamoDB on-demand | DynamoDB on-demand | DynamoDB on-demand + global table replica |
 | CDN edge | Direct CloudFront URL | CloudFront edge distribution | CloudFront edge distribution |
+| WAF | — | CloudFront + API Gateway | CloudFront + API Gateway |
+| Admin auth | — | Cognito User Pool + hosted UI | Cognito User Pool + hosted UI |
 | Observability | CloudWatch, 30-day retention | CloudWatch, 60-day | CloudWatch, 90-day |
 
 ## Verify locally
@@ -93,6 +97,7 @@ Uncomment the `backend "s3"` block in each environment `main.tf` and create an S
 - **Database**: `dynamodb_billing_mode`, `dynamodb_read_capacity` / `dynamodb_write_capacity` (provisioned), `dynamodb_replica_region` (global tables)
 - **Static sites**: `static_site_tier` (`basic` vs `standard` CloudFront price class)
 - **Edge traffic**: `enable_cloudfront_edge` (staging and prod public site)
+- **Security**: `enable_waf`, `enable_admin_cognito`, `admin_cognito_callback_urls`
 
 Lambda **auto-scales** concurrency on demand; provisioned concurrency only reduces cold-start latency.
 
@@ -105,7 +110,7 @@ Lambda **auto-scales** concurrency on demand; provisioned concurrency only reduc
 ## Notes
 
 - Networks are open per exercise requirements (no VPC / private API in this MVP).
-- Admin authentication (Cognito) is an application concern, not provisioned here.
+- Admin authentication uses **Cognito User Pool** + hosted UI; the admin React SPA handles login via OAuth/PKCE.
 - Deploy React builds to S3 via CI/CD (`aws s3 sync` or Amplify Hosting).
 - Deploy the Node.js API as a zip to Lambda (e.g. GitHub Actions + `aws lambda update-function-code`).
 - Terraform ships a **placeholder** Lambda handler; replace with the real API artifact in CI/CD.

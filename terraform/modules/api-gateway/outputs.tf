@@ -16,3 +16,12 @@ output "name" {
   description = "API Gateway name."
   value       = var.name
 }
+
+output "stage_arn" {
+  description = "API stage ARN (for WAF association)."
+  value = var.api_type == "HTTP" ? (
+    aws_apigatewayv2_stage.http[0].arn
+    ) : (
+    aws_api_gateway_stage.rest[0].arn
+  )
+}

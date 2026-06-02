@@ -128,3 +128,33 @@ variable "enable_cloudfront_edge" {
   type        = bool
   default     = false
 }
+
+variable "enable_waf" {
+  description = "Attach AWS WAF to CloudFront distributions and API Gateway."
+  type        = bool
+  default     = false
+}
+
+variable "waf_rate_limit" {
+  description = "WAF rate-based rule limit (requests per 5 minutes per IP). 0 disables the rule."
+  type        = number
+  default     = 2000
+}
+
+variable "enable_admin_cognito" {
+  description = "Deploy Cognito User Pool for admin CMS authentication."
+  type        = bool
+  default     = false
+}
+
+variable "admin_cognito_domain_prefix" {
+  description = "Globally unique Cognito hosted UI domain prefix for admin auth."
+  type        = string
+  default     = null
+}
+
+variable "admin_cognito_callback_urls" {
+  description = "OAuth callback URLs for the admin SPA (e.g. admin CloudFront URL)."
+  type        = list(string)
+  default     = []
+}

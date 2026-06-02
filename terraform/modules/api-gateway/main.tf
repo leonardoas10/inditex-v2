@@ -189,3 +189,10 @@ resource "aws_lambda_permission" "rest" {
   principal     = "apigateway.amazonaws.com"
   source_arn    = "${aws_api_gateway_rest_api.rest[0].execution_arn}/*/*"
 }
+
+resource "aws_wafv2_web_acl_association" "api" {
+  count = var.waf_web_acl_arn != null ? 1 : 0
+
+  resource_arn = var.api_type == "HTTP" ? aws_apigatewayv2_stage.http[0].arn : aws_api_gateway_stage.rest[0].arn
+  web_acl_arn  = var.waf_web_acl_arn
+}

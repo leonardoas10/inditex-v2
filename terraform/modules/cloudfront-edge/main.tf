@@ -5,6 +5,7 @@ resource "aws_cloudfront_distribution" "edge" {
   comment         = var.name
   price_class     = var.price_class
   tags            = var.tags
+  web_acl_id      = var.web_acl_arn
 
   origin {
     domain_name = var.origin_hostname
